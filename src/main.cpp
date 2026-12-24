@@ -1,11 +1,12 @@
+
 #include <Geode/Geode.hpp>
 #include <Geode/modify/PlayLayer.hpp>
+#include <Geode/modify/EndLevelLayer.hpp>
 
 using namespace geode::prelude;
 
+// NEW BEST MESSAGE
 class $modify(CustomMessagesPlayLayer, PlayLayer) {
-
-    // CUSTOM NEW BEST MESSAGE
 
     void showNewBest(
         bool newReward,
@@ -21,7 +22,6 @@ class $modify(CustomMessagesPlayLayer, PlayLayer) {
 
         bool customMessage = !message.empty();
 
-        // Hide the original title if a custom message exists.
         PlayLayer::showNewBest(
             newReward,
             orbs,
@@ -49,71 +49,35 @@ class $modify(CustomMessagesPlayLayer, PlayLayer) {
             winSize.height / 2.f + 20.f
         });
 
-        label->setScale(0.55f);
+        label->setScale(0.85f);
+        label->setOpacity(255);
 
         this->addChild(label, 101);
+
+        label->runAction(CCSequence::create(
+            CCDelayTime::create(1.5f),
+            CCFadeOut::create(0.5f),
+            CCRemoveSelf::create(),
+            nullptr
+        ));
     }
+};
 
+// LEVEL COMPLETED MESSAGE
+class $modify(CustomMessagesEndLayer, EndLevelLayer) {
 
-    // CUSTOM LEVEL COMPLETED MESSAGE
+    char const* getEndText() {
 
-    void showCompleteText() {
+        static std::string customMessage;
 
-        auto message = Mod::get()->getSettingValue<std::string>(
-            "level-completed-message"
-        );
+        customMessage =
+            Mod::get()->getSettingValue<std::string>(
+                "level-completed-message"
+            );
 
-        if (message.empty()) {
-            PlayLayer::showCompleteText();
-            return;
-        }
+        if (customMessage.empty())
+            return EndLevelLayer::getEndText();
 
-        auto previousChildren = this->getChildren();
-
-        unsigned int previousCount = previousChildren
-            ? previousChildren->count()
-            : 0;
-
-        // Keep the original completion animation.
-        PlayLayer::showCompleteText();
-
-        auto children = this->getChildren();
-
-        // Hide the original completion banner.
-        if (children) {
-            for (
-                unsigned int i = previousCount;
-                i < children->count();
-                i++
-            ) {
-                auto child = children->objectAtIndex(i);
-
-                auto sprite = typeinfo_cast<CCSprite*>(child);
-
-                if (sprite && sprite->getZOrder() == 15) {
-                    sprite->setVisible(false);
-                    break;
-                }
-            }
-        }
-
-        auto winSize = CCDirector::sharedDirector()->getWinSize();
-
-        auto label = CCLabelBMFont::create(
-            message.c_str(),
-            "goldFont.fnt"
-        );
-
-        if (!label)
-            return;
-
-        label->setPosition({
-            winSize.width / 2.f,
-            winSize.height / 2.f + 35.f
-        });
-
-        label->setScale(0.55f);
-
-        this->addChild(label, 16);
+        return customMessage.c_str();
     }
 };
