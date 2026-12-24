@@ -1,0 +1,23 @@
+{
+    "geode": "v6.1.0",
+    "gd": {
+        "android": "2.2091"
+    },
+    "id": "zyracon.custommessages",
+    "name": "Custom Messages",
+    "version": "v1.0.0",
+    "developer": "Zyracon",
+    "description": "Customize your New Best and Level Completed messages.",
+    "settings": {
+        "new-best-message": {
+            "name": "New Best Message",
+            "type": "string",
+            "default": "NEW BEST!"
+        },
+        "level-completed-message": {
+            "name": "Level Completed Message",
+            "type": "string",
+            "default": "LEVEL COMPLETED!"
+        }
+    }
+}
